@@ -39,8 +39,7 @@
       position: fixed;
       top: 0; left: 0; right: 0;
       z-index: 100;
-      padding: 8px 32px;
-      min-height: 68px;
+      padding: 14px 32px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -66,12 +65,23 @@
       transition: color .2s;
     }
     .nav-links a:hover { color: var(--saffron-light); }
-
-    /* ── GOOGLE PLAY BADGE ── */
-    .play-badge { display: inline-block; line-height: 0; transition: transform .2s; }
-    .play-badge:hover { transform: translateY(-2px); }
-    .play-badge img { height: 80px; width: auto; }
-    .nav-btn img { height: 52px; }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #E8720C, #C8960C);
+      color: #fff !important;
+      font-size: 0.86rem !important;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 3px 18px rgba(232,114,12,.4);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .nav-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(232,114,12,.55); }
+    .play-icon { width: 18px; height: 18px; flex-shrink: 0; }
+    .btn-play .play-icon { width: 22px; height: 22px; }
 
     /* ── HERO ── */
     .hero {
@@ -143,7 +153,19 @@
       margin-bottom: 42px;
       letter-spacing: .4px;
     }
-    .cta-group { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; align-items: center; }
+    .cta-group { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+
+    .btn-play {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, #E8720C, #C8960C);
+      color: #fff;
+      font-weight: 600; font-size: 1rem;
+      padding: 15px 30px; border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 4px 24px rgba(232,114,12,.45);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-play:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(232,114,12,.6); }
 
     .btn-ghost {
       display: inline-flex; align-items: center; gap: 8px;
@@ -281,10 +303,9 @@
     }
     .download-section p {
       font-size: 1.05rem; color: rgba(253,246,236,.57);
-      margin-bottom: 28px; position: relative;
+      margin-bottom: 40px; position: relative;
     }
-    .download-section .play-badge { position: relative; }
-    .download-section .play-badge img { height: 90px; }
+    .download-section .btn-play { font-size: 1.08rem; padding: 16px 34px; position: relative; }
 
     /* ── FOOTER ── */
     footer {
@@ -321,6 +342,78 @@
       .stat-item { border-right: none; border-bottom: 1px solid rgba(232,114,12,.11); }
       .stat-item:last-child { border-bottom: none; }
     }
+
+    /* ── DOWNLOAD BUTTON RIPPLE ── */
+    .btn-play, .nav-btn { position: relative; }
+    .btn-play::before, .btn-play::after, .nav-btn::before, .nav-btn::after {
+      content: ''; position: absolute; inset: 0;
+      border-radius: inherit; border: 2px solid var(--saffron-light);
+      opacity: 0; pointer-events: none;
+      animation: ripple 2.4s ease-out infinite;
+    }
+    .btn-play::after, .nav-btn::after { animation-delay: 1.2s; }
+    @keyframes ripple {
+      0%   { transform: scale(1);        opacity: .8; }
+      100% { transform: scale(1.18, 1.6); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .btn-play::before, .btn-play::after, .nav-btn::before, .nav-btn::after { animation: none; }
+    }
+
+    /* ── SHLOKA ── */
+    .shloka { padding: 80px 24px; background: #0E0500; text-align: center; }
+    .shloka-card {
+      max-width: 720px; margin: 0 auto; padding: 42px 28px; border-radius: 24px;
+      border: 1px solid rgba(232,114,12,.3);
+      background: radial-gradient(ellipse at top, rgba(232,114,12,.16), rgba(255,255,255,.02) 70%);
+      box-shadow: 0 0 60px rgba(232,114,12,.12);
+    }
+    .shloka-text { font-family: 'Noto Sans Devanagari', sans-serif; font-size: clamp(1.15rem, 3.5vw, 1.6rem); line-height: 2; color: var(--gold-light); margin: 14px 0 18px; }
+    .shloka-meaning { line-height: 1.75; color: rgba(253,246,236,.68); }
+    .shloka-ref { margin-top: 14px; font-size: .84rem; color: var(--saffron); }
+
+    /* ── FAQ ── */
+    .faq { padding: 90px 24px; background: #130700; }
+    .faq .section-title { margin-bottom: 36px; }
+    .faq details { max-width: 720px; margin: 0 auto 12px; padding: 18px 22px; border: 1px solid rgba(232,114,12,.18); border-radius: 14px; background: rgba(255,255,255,.03); }
+    .faq summary { cursor: pointer; font-weight: 600; color: var(--gold-light); }
+    .faq details p { margin-top: 10px; line-height: 1.7; color: rgba(253,246,236,.65); }
+
+    /* ── EXTRAS ── */
+    section[id] { scroll-margin-top: 70px; }
+    a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+    .mobile-bar { display: none; }
+    @media (max-width: 600px) {
+      nav { padding: 14px 18px; }
+      .nav-links { gap: 16px; }
+      .nav-links a[href$=".html"] { display: none; }
+      footer { padding-bottom: 110px; }
+      .mobile-bar { display: block; position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 100; transform: translateY(150%); visibility: hidden; transition: transform .3s, visibility .3s; }
+      .mobile-bar.show { transform: none; visibility: visible; }
+      .mobile-bar .btn-play { display: flex; justify-content: center; }
+    }
+
+    /* ── SCREENSHOTS ── */
+    .shots { padding: 90px 0; background: #130700; }
+    .shots .section-title { margin-bottom: 36px; padding: 0 24px; }
+    .shots-window { overflow: hidden; padding: 16px 0; }
+    .shots-track { display: flex; width: max-content; animation: slide 40s linear infinite; }
+    .shots-track img { height: 420px; width: auto; max-width: 80vw; object-fit: contain; margin-right: 22px; border-radius: 18px; border: 1px solid rgba(232,114,12,.3); box-shadow: 0 14px 34px rgba(0,0,0,.5); transition: transform .3s; }
+    .shots-track img:hover { transform: translateY(-10px); }
+    .shots-window:hover .shots-track, .shots-window:active .shots-track { animation-play-state: paused; }
+    @keyframes slide { to { transform: translateX(-50%); } }
+
+    /* ── GLOW AND SHIMMER ── */
+    .hero-title { background-size: 200% auto; animation: shimmer 6s linear infinite alternate; }
+    @keyframes shimmer { to { background-position: 200% center; } }
+    .spark { position: absolute; bottom: -10px; width: 5px; height: 5px; border-radius: 50%; background: var(--gold-light); box-shadow: 0 0 12px 3px rgba(249,168,75,.7); opacity: 0; pointer-events: none; animation: rise linear infinite; }
+    @keyframes rise { 15% { opacity: .8; } 100% { transform: translateY(-90vh); opacity: 0; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .shots-window { overflow-x: auto; }
+      .shots-track, .hero-title, .ring, .app-icon { animation: none; }
+      .shots-track .copy { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -334,8 +427,9 @@
     <a href="privacy-policy.html">Privacy</a>
     <a href="terms.html">Terms</a>
     <a href="https://play.google.com/store/apps/details?id=com.sanskriti.ebook"
-       class="play-badge nav-btn" id="nav-playstore-btn" target="_blank" rel="noopener">
-      <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" />
+       class="nav-btn" id="nav-playstore-btn" target="_blank" rel="noopener">
+      <img class="play-icon" src="https://www.gstatic.com/android/market_images/web/favicon_v3.ico" alt="" />
+      Download
     </a>
   </div>
 </nav>
@@ -353,12 +447,45 @@
     <p class="hero-subtitle">Gita &nbsp;·&nbsp; Story &nbsp;·&nbsp; Aarti &nbsp;|&nbsp; Your Complete Indian Devotional Companion</p>
     <div class="cta-group">
       <a href="https://play.google.com/store/apps/details?id=com.sanskriti.ebook"
-         id="hero-playstore-btn" class="play-badge" target="_blank" rel="noopener">
-        <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" />
+         id="hero-playstore-btn" class="btn-play" target="_blank" rel="noopener">
+        <img class="play-icon" src="https://www.gstatic.com/android/market_images/web/favicon_v3.ico" alt="" />
+        Download on Google Play
       </a>
       <a href="#features" class="btn-ghost">Explore Features ↓</a>
     </div>
   </div>
+</section>
+
+<!-- SHLOKA -->
+<section class="shloka">
+  <div class="shloka-card">
+    <p class="section-label">Wisdom from the Gita</p>
+    <p class="shloka-text" lang="sa">कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।<br />मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥</p>
+    <p class="shloka-meaning">You have a right to your work, never to its fruits. Do not act for the sake of reward, and do not cling to inaction.</p>
+    <p class="shloka-ref">Bhagavad Gita 2.47</p>
+  </div>
+</section>
+
+<!-- SCREENSHOTS -->
+<section class="shots" id="screens">
+  <p class="section-label">App Preview</p>
+  <h2 class="section-title">See Sanskriti Inside</h2>
+  <div class="shots-window"><div class="shots-track">
+<img src="https://play-lh.googleusercontent.com/dAgNhh0HRM7Z3Yiqgrcu6NB2JDj0ZLlUjuwnsRDTd_txlxsPrsw30yjH8xU2kNL4iQBcSqOrX2v_dJO4uaRNWQ=w720-h1280" alt="Sanskriti app screenshot 1" />
+<img src="https://play-lh.googleusercontent.com/yJvAalyd-2yCcAmMRgrp-jiLbO5suB-KbvIIaAq0FU7jUSip53DsgKmgcv2UTuVne8FwYNTmfzZb4LoYl5HypQ=w720-h1280" alt="Sanskriti app screenshot 2" />
+<img src="https://play-lh.googleusercontent.com/L0LQwm8HGRBUtxm1sbuXcOh_GwrnDk9Wma9LhBCa36MVVFbJQk7ie2Nbbw-6k3neb33Bs7FxwKgM3FYnQ1NQMQ=w720-h1280" alt="Sanskriti app screenshot 3" />
+<img src="https://play-lh.googleusercontent.com/x0ynW4j7lhcvJWsEk0IQe1GTuxoljOewvElKsYpMYY1rBTC4Aqe3slB0VDb3iXsymRFlNoRv0QQB5gzTjtx6=w720-h1280" alt="Sanskriti app screenshot 4" />
+<img src="https://play-lh.googleusercontent.com/3SXGRH6araEUhBQ1YDZP--n0JUMEjtKBpsMVjwKuzVWeLPZ5a_NekPOCKOmnqSxUleTbFvSn3xX9u3b2t3Vh=w720-h1280" alt="Sanskriti app screenshot 5" />
+<img src="https://play-lh.googleusercontent.com/ugdxulcz_nPlCBtFdYwy6kxkKzcSnWXwddTNyv2Dyt2MeQ8X2m3KiRXIoyc_oxTXa8N4qtb-jb1YKauBK2AyCw=w720-h1280" alt="Sanskriti app screenshot 6" />
+<img src="https://play-lh.googleusercontent.com/02CImxzmzcVdxLf1f4jN6buMOcD3RWuhIDpvjR2uqm6G518IotF2aILDDkau60yJSaLYYkgmdwLdBgMsufaxGA=w720-h1280" alt="Sanskriti app screenshot 7" />
+<img src="https://play-lh.googleusercontent.com/dAgNhh0HRM7Z3Yiqgrcu6NB2JDj0ZLlUjuwnsRDTd_txlxsPrsw30yjH8xU2kNL4iQBcSqOrX2v_dJO4uaRNWQ=w720-h1280" alt="" class=copy aria-hidden=true />
+<img src="https://play-lh.googleusercontent.com/yJvAalyd-2yCcAmMRgrp-jiLbO5suB-KbvIIaAq0FU7jUSip53DsgKmgcv2UTuVne8FwYNTmfzZb4LoYl5HypQ=w720-h1280" alt="" class=copy aria-hidden=true />
+<img src="https://play-lh.googleusercontent.com/L0LQwm8HGRBUtxm1sbuXcOh_GwrnDk9Wma9LhBCa36MVVFbJQk7ie2Nbbw-6k3neb33Bs7FxwKgM3FYnQ1NQMQ=w720-h1280" alt="" class=copy aria-hidden=true />
+<img src="https://play-lh.googleusercontent.com/x0ynW4j7lhcvJWsEk0IQe1GTuxoljOewvElKsYpMYY1rBTC4Aqe3slB0VDb3iXsymRFlNoRv0QQB5gzTjtx6=w720-h1280" alt="" class=copy aria-hidden=true />
+<img src="https://play-lh.googleusercontent.com/3SXGRH6araEUhBQ1YDZP--n0JUMEjtKBpsMVjwKuzVWeLPZ5a_NekPOCKOmnqSxUleTbFvSn3xX9u3b2t3Vh=w720-h1280" alt="" class=copy aria-hidden=true />
+<img src="https://play-lh.googleusercontent.com/ugdxulcz_nPlCBtFdYwy6kxkKzcSnWXwddTNyv2Dyt2MeQ8X2m3KiRXIoyc_oxTXa8N4qtb-jb1YKauBK2AyCw=w720-h1280" alt="" class=copy aria-hidden=true />
+<img src="https://play-lh.googleusercontent.com/02CImxzmzcVdxLf1f4jN6buMOcD3RWuhIDpvjR2uqm6G518IotF2aILDDkau60yJSaLYYkgmdwLdBgMsufaxGA=w720-h1280" alt="" class=copy aria-hidden=true />
+  </div></div>
 </section>
 
 <!-- FEATURES -->
@@ -446,13 +573,35 @@
   </div>
 </section>
 
+<!-- FAQ -->
+<section class="faq">
+  <h2 class="section-title">Common Questions</h2>
+  <details>
+    <summary>Is Sanskriti free?</summary>
+    <p>Yes, Sanskriti is free to use.</p>
+  </details>
+  <details>
+    <summary>Does it work without internet?</summary>
+    <p>Yes, you can read offline without an internet connection.</p>
+  </details>
+  <details>
+    <summary>Which languages are available?</summary>
+    <p>Sanskriti is available in Hindi and English.</p>
+  </details>
+  <details>
+    <summary>Where can I download it?</summary>
+    <p>It is available for Android on <a href="https://play.google.com/store/apps/details?id=com.sanskriti.ebook" target="_blank" rel="noopener" style="color:var(--saffron-light)">Google Play</a>.</p>
+  </details>
+</section>
+
 <!-- DOWNLOAD CTA -->
 <section class="download-section">
   <h2>Begin Your Spiritual Journey Today</h2>
-  <p>Join thousands of devotees who start their day with Sanskriti</p>
+  <p>Start your day with the Gita, aartis and sacred stories</p>
   <a href="https://play.google.com/store/apps/details?id=com.sanskriti.ebook"
-     id="cta-playstore-btn" class="play-badge" target="_blank" rel="noopener">
-    <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" />
+     id="cta-playstore-btn" class="btn-play" target="_blank" rel="noopener">
+    <img class="play-icon" src="https://www.gstatic.com/android/market_images/web/favicon_v3.ico" alt="" />
+    Free Download on Google Play
   </a>
 </section>
 
@@ -468,9 +617,59 @@
       <a href="terms.html" id="footer-terms-link">Terms of Service</a>
       <a href="mailto:appsanskriti@gmail.com" id="footer-contact-link">Contact Us</a>
     </div>
-    <p class="footer-copy">© 2024 Sanskriti Apps. All rights reserved. Made with 🙏 in India.<br />Google Play and the Google Play logo are trademarks of Google LLC.</p>
+    <p class="footer-copy">© 2026 Sanskriti Apps. All rights reserved. Made with 🙏 in India.</p>
   </div>
 </footer>
+
+<div class="mobile-bar" id="mobile-bar">
+  <a href="https://play.google.com/store/apps/details?id=com.sanskriti.ebook" class="btn-play" target="_blank" rel="noopener"><img class="play-icon" src="https://www.gstatic.com/android/market_images/web/favicon_v3.ico" alt="" /> Download Free App</a>
+</div>
+
+<script>
+  const bar = document.getElementById('mobile-bar');
+  const onScroll = () => bar.classList.toggle('show', window.scrollY > window.innerHeight * 0.7);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!calm) {
+    const hero = document.querySelector('.hero');
+    for (let i = 0; i < 18; i++) {
+      const dot = document.createElement('span');
+      dot.className = 'spark';
+      dot.style.left = Math.random() * 100 + '%';
+      dot.style.animationDuration = 7 + Math.random() * 8 + 's';
+      dot.style.animationDelay = Math.random() * 8 + 's';
+      hero.appendChild(dot);
+    }
+  }
+
+  if ('IntersectionObserver' in window && !calm) {
+    const count = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      count.unobserve(e.target);
+      const el = e.target, full = el.textContent, end = parseInt(full, 10), suffix = full.replace(String(end), '');
+      let start;
+      const tick = (t) => {
+        start ??= t;
+        const k = Math.min((t - start) / 1400, 1);
+        el.textContent = Math.round(end * k) + suffix;
+        if (k < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }), { threshold: 0.6 });
+    document.querySelectorAll('.stat-number').forEach((el) => count.observe(el));
+  }
+
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.animate([{ opacity: 0, transform: 'translateY(28px)' }, { opacity: 1, transform: 'none' }], { duration: 700, easing: 'ease-out' });
+      seen.unobserve(e.target);
+    }), { threshold: 0.15 });
+    document.querySelectorAll('.feature-card, .shloka-card, .banner-image, .banner-text, .stats-grid').forEach((el) => seen.observe(el));
+  }
+</script>
 
 </body>
 </html>
