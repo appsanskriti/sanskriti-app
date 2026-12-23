@@ -45,7 +45,8 @@
     .cta-group { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; align-items: center; }
     .btn-ghost { border: 1px solid rgba(232,114,12,.32); background: rgba(255,255,255,.06); color: var(--saffron-light); font-weight: 500; padding: 13px 28px; border-radius: 50px; text-decoration: none; }
     .badge { display: inline-block; }
-    .badge img { height: 64px; width: auto; display: block; }
+    .badge img { height: 92px; width: auto; max-width: 100%; display: block; }
+    .mobile-bar .badge img { height: 72px; }
 
     .section-label { text-align: center; font-family: 'Cinzel', serif; font-size: .82rem; letter-spacing: 4px; color: var(--saffron); text-transform: uppercase; margin-bottom: 10px; }
     .section-title { text-align: center; font-size: clamp(1.7rem, 4vw, 2.7rem); font-weight: 600; margin-bottom: 14px; }
@@ -120,7 +121,7 @@
       .mobile-bar { transition: none; }
     }
     /* Download button */
-    .nav-links a.nav-btn { position: relative; overflow: hidden; background: linear-gradient(135deg, #FFD96A, #F28C28); color: #2A0F00; border: 0; padding: 10px 22px; font-weight: 700; box-shadow: 0 4px 18px rgba(242,140,40,.45); transition: transform .2s, box-shadow .2s; }
+    .nav-links a.nav-btn { font-size: .98rem; position: relative; overflow: hidden; background: linear-gradient(135deg, #FFD96A, #F28C28); color: #2A0F00; border: 0; padding: 12px 28px; font-weight: 700; box-shadow: 0 4px 18px rgba(242,140,40,.45); transition: transform .2s, box-shadow .2s; }
     .nav-links a.nav-btn:hover { color: #2A0F00; transform: translateY(-2px); box-shadow: 0 8px 26px rgba(242,140,40,.65); }
     .nav-btn::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.75), transparent); animation: shine 4s ease-in-out infinite; }
     @keyframes shine { 60% { left: -60%; } 100% { left: 130%; } }
